@@ -1,0 +1,172 @@
+{% extends "shop/base.html" %}
+
+{% block content %}
+    <div class="row">
+        <div class="col-md-12">
+            <ul class="list-group" id="item-list">
+                <h3 class="text-center">Voici votre liste</h3>
+                
+            </ul>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-12">
+            <form method="POST">
+                {% csrf_token %}
+                <input type="hidden" id="items" name="items">
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                    <label for="inputNom">Nom</label>
+                    <input type="text"
+                        id="nom"
+                        name="nom"
+                        class="form-control"
+                        id="inputNom"
+                        name="nom"
+                        placeholder="Entrez votre nom"
+                        required>
+                </div>
+
+                    <div class="form-group col-md-6">
+                        <label for="inputPhone">Numéro de téléphone</label>
+                        <input type="tel"
+                            id="phone"
+                            name="phone"
+                            class="form-control"
+                            name="telephone"
+                            placeholder="Ex: 0550 12 34 56"
+                            pattern="[0-9]{10}">
+                    </div>
+
+                </div>
+                <div class="form-row">
+                    <div class="form-group col-md-6">
+                        <label for="inputCity">Commune</label>
+                        <input type="text" name="commune" id="commune" class="form-control" placeholder="Ex: Azeffoun">
+                    </div>
+                    <div class="form-group col-md-4">
+                        <label for="inputState">Wilaya</label>
+                        <select id="wilaya" name="wilaya" class="form-control">
+                            <option selected disabled>Choisir une wilaya...</option>
+                            <option value="01">01 - Adrar</option>
+                            <option value="02">02 - Chlef</option>
+                            <option value="03">03 - Laghouat</option>
+                            <option value="04">04 - Oum El Bouaghi</option>
+                            <option value="05">05 - Batna</option>
+                            <option value="06">06 - Béjaïa</option>
+                            <option value="07">07 - Biskra</option>
+                            <option value="08">08 - Béchar</option>
+                            <option value="09">09 - Blida</option>
+                            <option value="10">10 - Bouira</option>
+                            <option value="11">11 - Tamanrasset</option>
+                            <option value="12">12 - Tébessa</option>
+                            <option value="13">13 - Tlemcen</option>
+                            <option value="14">14 - Tiaret</option>
+                            <option value="15">15 - Tizi Ouzou</option>
+                            <option value="16">16 - Alger</option>
+                            <option value="17">17 - Djelfa</option>
+                            <option value="18">18 - Jijel</option>
+                            <option value="19">19 - Sétif</option>
+                            <option value="20">20 - Saïda</option>
+                            <option value="21">21 - Skikda</option>
+                            <option value="22">22 - Sidi Bel Abbès</option>
+                            <option value="23">23 - Annaba</option>
+                            <option value="24">24 - Guelma</option>
+                            <option value="25">25 - Constantine</option>
+                            <option value="26">26 - Médéa</option>
+                            <option value="27">27 - Mostaganem</option>
+                            <option value="28">28 - M’Sila</option>
+                            <option value="29">29 - Mascara</option>
+                            <option value="30">30 - Ouargla</option>
+                            <option value="31">31 - Oran</option>
+                            <option value="32">32 - El Bayadh</option>
+                            <option value="33">33 - Illizi</option>
+                            <option value="34">34 - Bordj Bou Arréridj</option>
+                            <option value="35">35 - Boumerdès</option>
+                            <option value="36">36 - El Tarf</option>
+                            <option value="37">37 - Tindouf</option>
+                            <option value="38">38 - Tissemsilt</option>
+                            <option value="39">39 - El Oued</option>
+                            <option value="40">40 - Khenchela</option>
+                            <option value="41">41 - Souk Ahras</option>
+                            <option value="42">42 - Tipaza</option>
+                            <option value="43">43 - Mila</option>
+                            <option value="44">44 - Aïn Defla</option>
+                            <option value="45">45 - Naâma</option>
+                            <option value="46">46 - Aïn Témouchent</option>
+                            <option value="47">47 - Ghardaïa</option>
+                            <option value="48">48 - Relizane</option>
+                            <option value="49">49 - Timimoun</option>
+                            <option value="50">50 - Bordj Badji Mokhtar</option>
+                            <option value="51">51 - Ouled Djellal</option>
+                            <option value="52">52 - Béni Abbès</option>
+                            <option value="53">53 - In Salah</option>
+                            <option value="54">54 - In Guezzam</option>
+                            <option value="55">55 - Touggourt</option>
+                            <option value="56">56 - Djanet</option>
+                            <option value="57">57 - El M’Ghair</option>
+                            <option value="58">58 - El Meniaa</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group col-md-2">
+                        <label for="inputZip">Code postale</label>
+                        <input name="zipcode" id="zipcode" type="text" class="form-control" placeholder="Ex: 15010">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="inputAddress">Address (village)</label>
+                        <input type="text" id="address1" name=address1 class="form-control" placeholder="1234 Main St">
+                    </div>
+                    <div class="form-group col-md-6">
+                        <label for="inputAddress2">Si exsiste plus de details</details></label>
+                        <input type="text" id="address2" name="address2" class="form-control" placeholder="Apartment, studio, or floor">
+                    </div>
+
+                    <div class="form-group col-md-2">
+                        <label for="inputTotal">Somme a payer</label>
+                        <input type="readonly" name="total" id="total" class=" bg-dark text-warning form-control">
+                    </div>
+                </div>
+                <div class="form-group">
+                </div>
+                <button type="submit" class="btn btn-primary">Commander</button>
+            </form>
+        </div>
+    </div>
+{% endblock content %}
+
+{% block js %}
+    <script type="text/javascript">
+        if(localStorage.getItem('panier')==null){
+            var panier = {};
+        }else{
+            panier = JSON.parse(localStorage.getItem('panier'));
+        }
+        var total = 0;
+        var nombre = 0;
+        for (item in panier){
+            let nom = panier[item][1];
+            let quantite = panier[item][0];
+            let prix = panier[item][2]
+            nombre += quantite;
+            total += prix;
+            let itemString = `<li class="list-group-item d-flex justify-content-between align-items-center">
+                ${nom}
+             <span class="badge badge-primary badge-pill">QTE: ${quantite}</span>
+             <span class="badge badge-warning badge-pill">$ ${prix}</span>
+            </li>`;
+            $('#item-list').append(itemString);
+        }
+        let itemNombre = `<li class="list-group-item d-flex justify-content-between align-items-center">
+                <b class="bg-danger">PRIX ET QUANTITE TOTAL</b>
+             <span class="badge badge-danger badge-pill">TQTE: ${nombre}</span>
+             <span class="badge badge-danger badge-pill">$ ${total}</span>
+            </li>`;
+            $('#item-list').append(itemNombre);
+            $('#total').val("$"+total);
+
+
+        $('#items').val(JSON.stringify(panier));
+        
+    </script>
+{% endblock %}
